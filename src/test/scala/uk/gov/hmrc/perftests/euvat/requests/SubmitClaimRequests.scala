@@ -35,9 +35,16 @@ object SubmitClaimRequests extends ServicesConfiguration with EUVATPerformanceTe
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(303))
 
+  val getSubmission: HttpRequestBuilder =
+    http("[get ] Claim submitted")
+      .get(euvatFilingFrontendUrl + "/submit-claim/successful")
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
   val SubmitClaimJourney: List[HttpRequestBuilder] = List(
     getDeclaration,
     postDeclaration
+    // getSubmission
   )
 
 }

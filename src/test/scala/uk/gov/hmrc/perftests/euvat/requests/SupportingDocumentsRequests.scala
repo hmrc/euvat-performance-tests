@@ -52,28 +52,37 @@ object SupportingDocumentsRequests extends ServicesConfiguration with EUVATPerfo
   val getUploadFile: HttpRequestBuilder =
     http("[get ] Upload file page")
       .get(euvatFilingFrontendUrl + "/supporting-documents/upload-file")
-//      .check(regex("""name="x-amz-meta-callback-url"\s+value="([^"]+)"""").saveAs("xAmzMetaCallbackURL"))
-//      .check(regex("""name="x-amz-date"\s+value="([^"]+)"""").saveAs("xAmzDate"))
-//      .check(regex("""name="x-amz-credential"\s+value="([^"]+)"""").saveAs("xAmzCredential"))
-//      .check(regex("""name="x-amz-meta-original-filename"\s+value="([^"]+)"""").saveAs("xAmzMetaOriginalFilename"))
-//      .check(regex("""name="x-amz-algorithm"\s+value="([^"]+)"""").saveAs("xAmzAlgorithm"))
-//      .check(regex("""name="key"\s+value="([^"]+)"""").saveAs("key"))
-//      .check(regex("""name="acl"\s+value="([^"]+)"""").saveAs("acl"))
-//      .check(regex("""name="x-amz-signature"\s+value="([^"]+)"""").saveAs("xAmzSignature"))
-//      .check(regex("""name="x-amz-meta-session-id"\s+value="([^"]+)"""").saveAs("xAmzMetaSessionId"))
-//      .check(regex("""name="x-amz-meta-request-id"\s+value="([^"]+)"""").saveAs("xAmzMetaRequestId"))
-//      .check(regex("""name="x-amz-meta-consuming-service"\s+value="([^"]+)"""").saveAs("xAmzMetaConsumingService"))
-//      .check(regex("""name="x-amz-meta-upscan-initiate-received"\s+value="([^"]+)"""").saveAs("xAmzMetaUpscanInitiateReceived"))
-//      .check(regex("""name="x-amz-meta-upscan-initiate-response"\s+value="([^"]+)"""").saveAs("xAmzMetaUpscanInitiateResponse"))
-//      .check(regex("""name="success_action_redirect"\s+value="([^"]+)"""").saveAs("successActionRedirect"))
-//      .check(regex("""name="error_action_redirect"\s+value="([^"]+)"""").saveAs("errorActionRedirect"))
-//      .check(regex("""name="policy"\s+value="([^"]+)"""").saveAs("policy"))
+      .check(regex("""<form[^>]*action="([^"]+)"""").saveAs("uploadUrl"))
+      .check(regex("""name="x-amz-meta-callback-url"\s+value="([^"]+)"""").saveAs("xAmzMetaCallbackURL"))
+      .check(regex("""name="x-amz-date"\s+value="([^"]+)"""").saveAs("xAmzDate"))
+      .check(regex("""name="x-amz-credential"\s+value="([^"]+)"""").saveAs("xAmzCredential"))
+      .check(regex("""name="x-amz-meta-original-filename"\s+value="([^"]+)"""").saveAs("xAmzMetaOriginalFilename"))
+      .check(regex("""name="x-amz-algorithm"\s+value="([^"]+)"""").saveAs("xAmzAlgorithm"))
+      .check(regex("""name="key"\s+value="([^"]+)"""").saveAs("key"))
+      .check(regex("""name="acl"\s+value="([^"]+)"""").saveAs("acl"))
+      .check(regex("""name="x-amz-signature"\s+value="([^"]+)"""").saveAs("xAmzSignature"))
+      .check(regex("""name="x-amz-meta-session-id"\s+value="([^"]+)"""").saveAs("xAmzMetaSessionId"))
+      .check(regex("""name="x-amz-meta-request-id"\s+value="([^"]+)"""").saveAs("xAmzMetaRequestId"))
+      .check(regex("""name="x-amz-meta-consuming-service"\s+value="([^"]+)"""").saveAs("xAmzMetaConsumingService"))
+      .check(
+        regex("""name="x-amz-meta-upscan-initiate-received"\s+value="([^"]+)"""").saveAs(
+          "xAmzMetaUpscanInitiateReceived"
+        )
+      )
+      .check(
+        regex("""name="x-amz-meta-upscan-initiate-response"\s+value="([^"]+)"""").saveAs(
+          "xAmzMetaUpscanInitiateResponse"
+        )
+      )
+      .check(regex("""name="success_action_redirect"\s+value="([^"]+)"""").saveAs("successActionRedirect"))
+      .check(regex("""name="error_action_redirect"\s+value="([^"]+)"""").saveAs("errorActionRedirect"))
+      .check(regex("""name="policy"\s+value="([^"]+)"""").saveAs("policy"))
       .formParam("csrfToken", f"#{csrfToken}")
       .check(status.is(200))
 
   def postUploadFile(fileName: String): HttpRequestBuilder =
     http("[post] Upload file page")
-      .post(euvatFilingFrontendUrl + "/supporting-documents/upload-file")
+      .post("#{uploadUrl}")
       .asMultipartForm
       .bodyPart(StringBodyPart("x-amz-meta-callback-url", "#{xAmzMetaCallbackURL}"))
       .bodyPart(StringBodyPart("x-amz-date", "#{xAmzDate}"))
@@ -97,10 +106,10 @@ object SupportingDocumentsRequests extends ServicesConfiguration with EUVATPerfo
       .check(header("Location").saveAs("UpscanUploadResponse"))
 
   val getUpscanUploadResponse: HttpRequestBuilder =
-    http(s"[get ] Upscan upload redirect")
+    http(s"[get ] Upscan upload response")
       .get("#{UpscanUploadResponse}")
       .formParam("csrfToken", f"#{csrfToken}")
-      .check(status.in(303))
+      .check(status.in(200))
 
   val getUploadedFiles: HttpRequestBuilder =
     http("[get ] Uploaded files page")
@@ -120,8 +129,8 @@ object SupportingDocumentsRequests extends ServicesConfiguration with EUVATPerfo
     getAnySupportingDocuments,
     postAnySupportingDocuments("true"),
     getUploadFile,
-//    postUploadFile("data/Test1MbPDF.pdf"),
-//    getUpscanUploadResponse
+    postUploadFile("data/Test1MbPDF.pdf"),
+    getUpscanUploadResponse,
     getUploadedFiles,
     postUploadedFiles,
     getMakeANewEUVATClaimPage

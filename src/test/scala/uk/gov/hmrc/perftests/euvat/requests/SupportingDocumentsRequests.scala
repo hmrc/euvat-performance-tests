@@ -109,7 +109,7 @@ object SupportingDocumentsRequests extends ServicesConfiguration with EUVATPerfo
     http(s"[get ] Upscan upload response")
       .get("#{UpscanUploadResponse}")
       .formParam("csrfToken", f"#{csrfToken}")
-      .check(status.in(200)) // should be 303, was 200 now getting 500
+      .check(status.in(200))
 
   val getUploadedFiles: HttpRequestBuilder =
     http("[get ] Uploaded files page")

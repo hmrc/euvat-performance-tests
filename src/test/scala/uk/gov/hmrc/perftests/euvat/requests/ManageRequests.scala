@@ -20,6 +20,7 @@ import io.gatling.core.Predef._
 import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
+//import uk.gov.hmrc.perftests.euvat.requests.ClaimDetailsRequests.{euvatFilingFrontendUrl, getViewClaimSummary, getViewPurchaseAndImportSummary, getViewSupportingDocuments, postViewClaimSummary, postViewPurchaseAndImportSummary, postViewSupportingDocuments}
 
 object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBase {
 
@@ -33,9 +34,31 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
       .get(euvatMgmtFrontendUrl + "/claim-eu-vat-refund")
       .check(status.is(200))
 
+  val getViewClaimSummary: HttpRequestBuilder =
+    http("[get ] View the claim summary")
+      .get(euvatFilingFrontendUrl + "/view/claim-summary/777")
+      .check(status.is(200))
+
+  val getViewPurchaseAndImportSummary: HttpRequestBuilder =
+    http("[get ] View the added purchases and imports")
+      .get(euvatFilingFrontendUrl + "/view/purchases-imports/777")
+      .check(status.is(200))
+
+  val getViewSupportingDocuments: HttpRequestBuilder =
+    http("[get ] View the added supporting documents")
+      .get(euvatFilingFrontendUrl + "/view/supporting-documents/777")
+      .check(status.is(200))
+
   val ManageJourney: List[HttpRequestBuilder] = List(
     getManageEUVATFrontend,
     getManageEUVATClaimPage
+  )
+
+  val ViewClaimSummary: List[HttpRequestBuilder] = List(
+    //   View summary
+    getViewClaimSummary,
+    getViewPurchaseAndImportSummary,
+    getViewSupportingDocuments
   )
 
 }

@@ -55,7 +55,7 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
   )
 
   val ViewClaimSummary: List[HttpRequestBuilder] = List(
-    //   View summary
+    //  View summary
     getViewClaimSummary,
     getViewPurchaseAndImportSummary,
     getViewSupportingDocuments

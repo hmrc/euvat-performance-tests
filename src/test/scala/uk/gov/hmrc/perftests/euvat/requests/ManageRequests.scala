@@ -43,12 +43,10 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
       .get(euvatFilingFrontendUrl + "/view/purchases-imports/777")
       .check(status.is(200))
 
-  // uncomment the below after DTR-10725 is complete
-
-//  val getViewSupportingDocuments: HttpRequestBuilder =
-//    http("[get ] View the added supporting documents")
-//      .get(euvatFilingFrontendUrl + "/view/supporting-documents/777")
-//      .check(status.is(200))
+  val getViewSupportingDocuments: HttpRequestBuilder =
+    http("[get ] View the added supporting documents")
+      .get(euvatFilingFrontendUrl + "/view/supporting-documents/777")
+      .check(status.is(200))
 
   val ManageJourney: List[HttpRequestBuilder] = List(
     getManageEUVATFrontend,
@@ -58,10 +56,8 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
   val ViewClaimSummary: List[HttpRequestBuilder] = List(
     //  View summary
     getViewClaimSummary,
-    getViewPurchaseAndImportSummary
-
-    // uncomment the below after DTR-10725 is complete
-//    getViewSupportingDocuments
+    getViewPurchaseAndImportSummary,
+    getViewSupportingDocuments
   )
 
 }

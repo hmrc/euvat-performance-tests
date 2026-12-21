@@ -30,12 +30,38 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
 
   val getManageEUVATClaimPage: HttpRequestBuilder =
     http("[get ] Claim an EU VAT refund")
-      .get(euvatMgmtFrontendUrl + "/claim-eu-vat-refund")
+      .get(euvatMgmtFrontendUrl + "/trader/999900001/claim-eu-vat-refund")
       .check(status.is(200))
+
+  val getViewClaimSummary: HttpRequestBuilder =
+    http("[get ] View the claim summary")
+      .get(euvatFilingFrontendUrl + "/view/claim-summary/777")
+      .check(status.is(200))
+
+  val getViewPurchaseAndImportSummary: HttpRequestBuilder =
+    http("[get ] View the added purchases and imports")
+      .get(euvatFilingFrontendUrl + "/view/purchases-imports/777")
+      .check(status.is(200))
+
+  // uncomment the below after DTR-10725 is complete
+
+//  val getViewSupportingDocuments: HttpRequestBuilder =
+//    http("[get ] View the added supporting documents")
+//      .get(euvatFilingFrontendUrl + "/view/supporting-documents/777")
+//      .check(status.is(200))
 
   val ManageJourney: List[HttpRequestBuilder] = List(
     getManageEUVATFrontend,
     getManageEUVATClaimPage
+  )
+
+  val ViewClaimSummary: List[HttpRequestBuilder] = List(
+    //  View summary
+    getViewClaimSummary,
+    getViewPurchaseAndImportSummary
+
+    // uncomment the below after DTR-10725 is complete
+//    getViewSupportingDocuments
   )
 
 }

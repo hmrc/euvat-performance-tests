@@ -43,6 +43,11 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
       .get(euvatFilingFrontendUrl + "/view/purchases-imports/777")
       .check(status.is(200))
 
+  val getViewSavedImportSummary: HttpRequestBuilder =
+    http("[get ] Import detail page")
+      .get(euvatFilingFrontendUrl + "/import/view/777/4")
+      .check(status.is(200))
+
   // uncomment the below after DTR-10725 is complete
 
 //  val getViewSupportingDocuments: HttpRequestBuilder =
@@ -58,7 +63,8 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
   val ViewClaimSummary: List[HttpRequestBuilder] = List(
     //  View summary
     getViewClaimSummary,
-    getViewPurchaseAndImportSummary
+    getViewPurchaseAndImportSummary,
+    getViewSavedImportSummary
 
     // uncomment the below after DTR-10725 is complete
 //    getViewSupportingDocuments

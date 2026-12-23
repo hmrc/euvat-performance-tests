@@ -33,6 +33,12 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
       .get(euvatMgmtFrontendUrl + "/trader/999900001/claim-eu-vat-refund")
       .check(status.is(200))
 
+  //This is to be removed after view link for previous records has been correctly coded and wired (This is a temporary solution)
+  val taskList: HttpRequestBuilder =
+    http("[get ] Task List page")
+      .get(euvatFilingFrontendUrl + "/make-claim-eu-vat-refund")
+      .check(status.is(200))
+
   val getViewClaimSummary: HttpRequestBuilder =
     http("[get ] View the claim summary")
       .get(euvatFilingFrontendUrl + "/view/claim-summary/777")
@@ -41,6 +47,11 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
   val getViewPurchaseAndImportSummary: HttpRequestBuilder =
     http("[get ] View the added purchases and imports")
       .get(euvatFilingFrontendUrl + "/view/purchases-imports/777")
+      .check(status.is(200))
+
+  val getViewSavedImportSummary: HttpRequestBuilder =
+    http("[get ] Import detail page")
+      .get(euvatFilingFrontendUrl + "/import/view/777/4")
       .check(status.is(200))
 
   // uncomment the below after DTR-10725 is complete
@@ -57,8 +68,10 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
 
   val ViewClaimSummary: List[HttpRequestBuilder] = List(
     //  View summary
+    taskList,
     getViewClaimSummary,
-    getViewPurchaseAndImportSummary
+    getViewPurchaseAndImportSummary,
+    getViewSavedImportSummary
 
     // uncomment the below after DTR-10725 is complete
 //    getViewSupportingDocuments

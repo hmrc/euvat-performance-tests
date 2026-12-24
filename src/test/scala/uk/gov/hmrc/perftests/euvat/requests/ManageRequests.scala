@@ -35,17 +35,17 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
 
   val getViewClaimSummary: HttpRequestBuilder =
     http("[get ] View the claim summary")
-      .get(euvatFilingFrontendUrl + "/view/claim-summary/777")
+      .get(euvatFilingFrontendUrl + "/view/claim-summary/108")
       .check(status.is(200))
 
   val getViewPurchaseAndImportSummary: HttpRequestBuilder =
     http("[get ] View the added purchases and imports")
-      .get(euvatFilingFrontendUrl + "/view/purchases-imports/777")
+      .get(euvatFilingFrontendUrl + "/view/purchases-imports/108")
       .check(status.is(200))
 
   val getViewSupportingDocuments: HttpRequestBuilder =
     http("[get ] View the added supporting documents")
-      .get(euvatFilingFrontendUrl + "/view/supporting-documents/777")
+      .get(euvatFilingFrontendUrl + "/view/supporting-documents/108")
       .check(status.is(200))
 
   val ManageJourney: List[HttpRequestBuilder] = List(
@@ -54,7 +54,6 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
   )
 
   val ViewClaimSummary: List[HttpRequestBuilder] = List(
-    //  View summary
     getViewClaimSummary,
     getViewPurchaseAndImportSummary,
     getViewSupportingDocuments

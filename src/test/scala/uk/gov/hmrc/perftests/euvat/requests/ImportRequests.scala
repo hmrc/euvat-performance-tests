@@ -458,7 +458,7 @@ object ImportRequests extends ServicesConfiguration with EUVATPerformanceTestBas
 
   val getChangeYourImportAnswers: HttpRequestBuilder =
     http("[get ] Change your import details answers page")
-      .get(euvatFilingFrontendUrl + "/import/change-your-answers/810/4")
+      .get(euvatFilingFrontendUrl + "/import/change-your-answers/660/4")
       .check(status.is(200))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 

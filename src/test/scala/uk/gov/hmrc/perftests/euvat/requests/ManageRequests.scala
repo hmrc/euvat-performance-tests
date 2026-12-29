@@ -44,6 +44,11 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
       .get(euvatFilingFrontendUrl + "/view/purchases-imports/108")
       .check(status.is(200))
 
+  val getViewPurchaseDetails: HttpRequestBuilder =
+    http("[get ] Purchase details page")
+      .get(euvatFilingFrontendUrl + "/view/purchase/108/3")
+      .check(status.is(200))
+
   val getViewImportDetails: HttpRequestBuilder =
     http("[get ] Import details page")
       .get(euvatFilingFrontendUrl + "/import/view/108/4")
@@ -64,6 +69,8 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
     getViewPurchaseAndImportSummary,
     // This getMakeANewEUVATClaimPage step is to be removed after view link for previous records has been correctly coded and wired (This is a temporary solution)
     getMakeANewEUVATClaimPage,
+    getViewPurchaseDetails,
+    getViewPurchaseAndImportSummary,
     getViewImportDetails,
     getViewPurchaseAndImportSummary,
     getViewClaimSummary,

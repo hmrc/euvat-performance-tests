@@ -20,7 +20,7 @@ import io.gatling.core.Predef._
 import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
-import uk.gov.hmrc.perftests.euvat.requests.ClaimDetailsRequests.getMakeANewEUVATClaimPage
+import uk.gov.hmrc.perftests.euvat.requests.ClaimDetailsRequests.getNewFlow
 
 object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBase {
 
@@ -31,23 +31,24 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
 
   val getManageEUVATClaimPage: HttpRequestBuilder =
     http("[get ] Claim an EU VAT refund")
-      .get(euvatMgmtFrontendUrl + "/trader/999900001/claim-eu-vat-refund")
+      .get(euvatMgmtFrontendUrl + "/999900001/claim-eu-vat-refund")
       .check(status.is(200))
 
   val getViewClaimSummary: HttpRequestBuilder =
     http("[get ] View the claim summary")
-      .get(euvatFilingFrontendUrl + "/view/claim-summary/108")
+      .get(euvatFilingFrontendUrl + "/view/claim/108")
       .check(status.is(200))
 
   val getViewPurchaseAndImportSummary: HttpRequestBuilder =
-    http("[get ] View the added purchases and imports")
+    http("[get ] View purchases and imports summary")
       .get(euvatFilingFrontendUrl + "/view/purchases-imports/108")
       .check(status.is(200))
 
   val getViewImportDetails: HttpRequestBuilder =
     http("[get ] Import details page")
-      .get(euvatFilingFrontendUrl + "/import/view/108/4")
+      .get(euvatFilingFrontendUrl + "/view/import/108/4")
       .check(status.is(200))
+//      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val getViewSupportingDocuments: HttpRequestBuilder =
     http("[get ] View the added supporting documents")
@@ -62,8 +63,8 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
   val ViewClaimSummary: List[HttpRequestBuilder] = List(
     getViewClaimSummary,
     getViewPurchaseAndImportSummary,
-    // This getMakeANewEUVATClaimPage step is to be removed after view link for previous records has been correctly coded and wired (This is a temporary solution)
-    getMakeANewEUVATClaimPage,
+    // This getNewFlow step is to be removed after view link for previous records has been correctly coded and wired (This is a temporary solution)
+    getNewFlow,
     getViewImportDetails,
     getViewPurchaseAndImportSummary,
     getViewClaimSummary,

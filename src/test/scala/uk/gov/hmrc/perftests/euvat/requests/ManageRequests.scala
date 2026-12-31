@@ -48,7 +48,6 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
     http("[get ] Import details page")
       .get(euvatFilingFrontendUrl + "/view/import/108/4")
       .check(status.is(200))
-//      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val getViewSupportingDocuments: HttpRequestBuilder =
     http("[get ] View the added supporting documents")

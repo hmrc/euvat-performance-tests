@@ -24,9 +24,14 @@ import java.time.LocalDate
 
 object ClaimDetailsRequests extends ServicesConfiguration with EUVATPerformanceTestBase {
 
+  val getNewFlow: HttpRequestBuilder =
+    http("[get ] New flow")
+      .get(euvatFilingFrontendUrl + "/999900001/-1?flow=new")
+      .check(status.is(303))
+
   val getMakeANewEUVATClaimPage: HttpRequestBuilder =
     http("[get ] Make a claim for an EU VAT refund page")
-      .get(euvatFilingFrontendUrl + "/make-claim-eu-vat-refund")
+      .get(euvatFilingFrontendUrl + "/make-claim")
       .check(status.is(200))
 
   val getWhichEUMemberStateAreYouClaimingBackVATFrom: HttpRequestBuilder =
@@ -340,6 +345,7 @@ object ClaimDetailsRequests extends ServicesConfiguration with EUVATPerformanceT
       .check(status.is(303))
 
   val AddClaimDetailsJourney: List[HttpRequestBuilder] = List(
+    getNewFlow,
     getMakeANewEUVATClaimPage,
     getWhichEUMemberStateAreYouClaimingBackVATFrom,
     postWhichEUMemberStateAreYouClaimingBackVATFrom("HR"),
@@ -398,6 +404,7 @@ object ClaimDetailsRequests extends ServicesConfiguration with EUVATPerformanceT
   )
 
   val AddClaimDetailsJourneyForGermany: List[HttpRequestBuilder] = List(
+    getNewFlow,
     getMakeANewEUVATClaimPage,
     getWhichEUMemberStateAreYouClaimingBackVATFrom,
     postWhichEUMemberStateAreYouClaimingBackVATFrom("DE"),
@@ -441,6 +448,7 @@ object ClaimDetailsRequests extends ServicesConfiguration with EUVATPerformanceT
   )
 
   val DeleteClaimDetails: List[HttpRequestBuilder] = List(
+    getNewFlow,
     getMakeANewEUVATClaimPage,
     getWhichEUMemberStateAreYouClaimingBackVATFrom,
     postWhichEUMemberStateAreYouClaimingBackVATFrom("FR"),
@@ -461,6 +469,7 @@ object ClaimDetailsRequests extends ServicesConfiguration with EUVATPerformanceT
   )
 
   val DeleteDraftClaim: List[HttpRequestBuilder] = List(
+    getNewFlow,
     getMakeANewEUVATClaimPage,
     getWhichEUMemberStateAreYouClaimingBackVATFrom,
     postWhichEUMemberStateAreYouClaimingBackVATFrom("HR"),

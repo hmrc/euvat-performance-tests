@@ -20,6 +20,7 @@ import io.gatling.core.Predef._
 import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
+import uk.gov.hmrc.perftests.euvat.requests.ClaimDetailsRequests.getNewFlow
 
 object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBase {
 
@@ -72,12 +73,12 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
 
   val ViewSubmittedClaim: List[HttpRequestBuilder] = List(
     getViewClaimSummary,
-//    getViewPurchaseAndImportSummary,
-    // This getNewFlow step is to be removed after view link for previous records has been correctly coded and wired (This is a temporary solution)
-//    getNewFlow,
-//    getViewImportDetails,
-//    getViewPurchaseAndImportSummary,
-//    getViewClaimSummary,
+    getViewPurchaseAndImportSummary,
+//     This getNewFlow step is to be removed after view link for previous records has been correctly coded and wired (This is a temporary solution)
+    getNewFlow,
+    getViewImportDetails,
+    getViewPurchaseAndImportSummary,
+    getViewClaimSummary,
     getViewSupportingDocuments
   )
 

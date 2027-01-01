@@ -48,15 +48,32 @@ object ManageRequests extends ServicesConfiguration with EUVATPerformanceTestBas
       .get(euvatFilingFrontendUrl + "/view/supporting-documents/108")
       .check(status.is(200))
 
+  val getAmendSubmittedClaim: HttpRequestBuilder =
+    http("[get ] Amend submitted claim page")
+      .get(euvatFilingFrontendUrl + "/amend/submitted-claim/108")
+      .check(status.is(200))
+      .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
+
+  val postAmendSubmittedClaim: HttpRequestBuilder =
+    http("[post] Amend submitted claim page")
+      .post(euvatFilingFrontendUrl + "/amend/submitted-claim/108")
+      .formParam("csrfToken", f"#{csrfToken}")
+      .check(status.is(303))
+
   val ManageJourney: List[HttpRequestBuilder] = List(
     getManageEUVATFrontend,
     getManageEUVATClaimPage
   )
 
-  val ViewClaimSummary: List[HttpRequestBuilder] = List(
+  val ViewSubmittedClaim: List[HttpRequestBuilder] = List(
     getViewClaimSummary,
     getViewPurchaseAndImportSummary,
     getViewSupportingDocuments
+  )
+
+  val AmendSubmittedClaim: List[HttpRequestBuilder] = List(
+    getAmendSubmittedClaim,
+    postAmendSubmittedClaim
   )
 
 }

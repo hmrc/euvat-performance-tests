@@ -24,6 +24,8 @@ trait ManageSimulation {
 
   setup("manage-organisation", "Manage organisation") withRequests (ManageRequests.ManageJourney: _*)
 
-  setup("view-claim-summary", "View Claim Summary") withRequests (ManageRequests.ViewClaimSummary: _*)
+  setup("view-submitted-claim", "View submitted claim") withRequests (ManageRequests.ViewSubmittedClaim: _*)
+
+  setup("amend-submitted-claim", "Amend submitted claim") withRequests (ManageRequests.AmendSubmittedClaim: _*)
 
 }
